@@ -2,10 +2,19 @@
 
 World of Warcraft Forever guild homepage.
 
-Static HTML, CSS and JavaScript. The website files are in `dist/`; open `dist/index.html` or serve that folder with a static web server. No build step or dependencies are required.
+## Files
+
+- `dist/index.html` — homepage content and progression
+- `dist/style.css` — styling and responsive layouts
+- `dist/app.js` — mobile navigation and recruitment dialog
+- `dist/assets/` — original hero background and lion emblem
+
+## Preview and hosting
+
+Open `dist/index.html` in a browser, or serve `dist/` using any static web server. No build step or dependencies are required. Upload the contents of `dist/` to your web host's document root when ready to launch.
 
 Raid nights: Wednesday and Thursday, 19:00–22:00 Europe/Stockholm.
 
-The recruitment section is a demo until the guild Discord invitation is added. Progression is updated manually.
+Recruitment is currently a demo: add the guild Discord invitation before launch. Progression is updated manually.
 
 The hero artwork and lion emblem were generated for this project. World of Warcraft belongs to Blizzard Entertainment.
