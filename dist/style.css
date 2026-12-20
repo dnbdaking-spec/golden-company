@@ -60,3 +60,14 @@
 .recruitment-tags span{display:inline-flex;align-items:center;gap:8px}.recruitment-icon{display:block;width:22px;height:22px;flex-shrink:0;object-fit:cover;border:1px solid #d8b57655;border-radius:3px}
 
 .application-submit:not(:disabled){background:var(--gold);color:#191b12;cursor:pointer}.application-submit:not(:disabled):hover{background:#e8c98b}
+
+/* Application confirmation */
+.thanks-main{min-height:100svh;display:grid;place-items:center;padding:48px 20px;position:relative;isolation:isolate;overflow:hidden}
+.thanks-art{position:absolute;inset:0;z-index:-1;background:linear-gradient(#0b100de6,#101310eb),url('assets/golden-company-hero.png?v=2c60764') center/cover no-repeat}
+.thanks-card{width:100%;max-width:760px;text-align:center;padding:44px 32px;border:1px solid #d8b57635;background:#101710cf}
+.thanks-brand{display:inline-block;margin-bottom:24px}.thanks-brand img{display:block;object-fit:contain}
+.thanks-card .eyebrow{font-size:10px;letter-spacing:2px;margin-bottom:24px}
+.thanks-check{margin:0 auto 20px;border:1px solid #d8b57666;color:var(--gold);border-radius:50%;width:44px;height:44px;display:grid;place-items:center;font-size:23px}
+.thanks-card h1{font:600 clamp(35px,5vw,56px)/1.08 'Barlow Condensed',sans-serif;letter-spacing:0;margin:0 0 24px}
+.thanks-message{font-size:16px;line-height:1.9;color:#c0c6b8}.thanks-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:30px 0 20px}.thanks-actions a{gap:12px}.thanks-note{font-size:12px;color:#99a28f;margin:0}
+@media(max-width:600px){.thanks-main{padding:24px 12px}.thanks-card{padding:30px 18px}.thanks-message{font-size:14px}.thanks-card h1{font-size:38px}}
