@@ -1,0 +1,143 @@
+{
+  "guildId": 835152,
+  "checkedAt": "2026-12-21T07:42:14Z",
+  "source": "https://forever.warcraftlogs.com/guild/id/835152",
+  "raids": [
+    {
+      "slug": "barrow",
+      "zoneId": 3003,
+      "name": "Barrow Deeps",
+      "encounters": [
+        {
+          "id": 3491,
+          "name": "Chillhowl",
+          "killed": true
+        },
+        {
+          "id": 3486,
+          "name": "Elder Tangleclaw",
+          "killed": true
+        },
+        {
+          "id": 3489,
+          "name": "Khalith the Dreadspinner",
+          "killed": true
+        },
+        {
+          "id": 3483,
+          "name": "Well of Sorrow",
+          "killed": true
+        },
+        {
+          "id": 3484,
+          "name": "Amethrax",
+          "killed": true
+        },
+        {
+          "id": 3487,
+          "name": "Del'lynar Songwood",
+          "killed": true
+        },
+        {
+          "id": 3485,
+          "name": "Ravus and Darlissa",
+          "killed": true
+        },
+        {
+          "id": 3490,
+          "name": "Sonya Darkhallow",
+          "killed": false
+        },
+        {
+          "id": 3488,
+          "name": "Umbrinoth",
+          "killed": false
+        }
+      ]
+    },
+    {
+      "slug": "hyjal",
+      "zoneId": 3002,
+      "name": "Hyjal Summit",
+      "encounters": [
+        {
+          "id": 3337,
+          "name": "Bandalar, Summit Guardian",
+          "killed": true
+        },
+        {
+          "id": 3338,
+          "name": "Old Gloomlurker",
+          "killed": true
+        },
+        {
+          "id": 3345,
+          "name": "Gharalis the Abyssal",
+          "killed": true
+        },
+        {
+          "id": 3346,
+          "name": "Kathris the Haunted",
+          "killed": true
+        },
+        {
+          "id": 3344,
+          "name": "Ancient of Decay",
+          "killed": true
+        },
+        {
+          "id": 3339,
+          "name": "Time-Lost Battalion",
+          "killed": true
+        },
+        {
+          "id": 3340,
+          "name": "Sylvestris Dusksong",
+          "killed": true
+        },
+        {
+          "id": 3341,
+          "name": "Anara Chillwind",
+          "killed": true
+        },
+        {
+          "id": 3342,
+          "name": "Elder Minderel",
+          "killed": true
+        },
+        {
+          "id": 3343,
+          "name": "Tracker Stillwind",
+          "killed": true
+        },
+        {
+          "id": 3347,
+          "name": "Council of Thorns",
+          "killed": false
+        },
+        {
+          "id": 3348,
+          "name": "Nythus the Dreambound",
+          "killed": false
+        },
+        {
+          "id": 3349,
+          "name": "The Wild King",
+          "killed": false
+        }
+      ]
+    },
+    {
+      "slug": "onyxia",
+      "zoneId": 3001,
+      "name": "Onyxia's Lair",
+      "encounters": [
+        {
+          "id": 251084,
+          "name": "Onyxia",
+          "killed": true
+        }
+      ]
+    }
+  ]
+}
