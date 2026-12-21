@@ -46,9 +46,8 @@ jobs:
               if result.get("errors"):
                   sys.exit("GraphQL errors: " + json.dumps(result["errors"]))
               return result["data"]
-          result = query('{ guildData { guild(id:835152) { id name } } reportData { reports(guildID:835152,limit:20,page:1) { data { code title startTime zone { id name } fights { encounterID name kill } } has_more_pages } } }')
+          result = query('{ guildData { guild(id:835152) { id name } } reportData { reports(guildID:835152,limit:20,page:1) { data { code title startTime zone { id name encounters { id name } } fights { encounterID name kill } } has_more_pages } } }')
           print("PUBLIC_GUILD_REPORTS=" + json.dumps(result))
-          zones = query('{ worldData { zones { id name encounters { id name } } } }')
-          selected = [z for z in zones["worldData"]["zones"] if any(n in z["name"].lower() for n in ("hyjal", "barrow", "onyxia"))]
+          selected = list({r["zone"]["id"]:r["zone"] for r in result["reportData"]["reports"]["data"] if r.get("zone")}.values())
           print("RAID_DEFINITIONS=" + json.dumps(selected))
           PY
