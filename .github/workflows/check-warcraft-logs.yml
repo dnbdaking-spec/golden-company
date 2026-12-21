@@ -1,0 +1,54 @@
+name: Check Warcraft Logs connection
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/check-warcraft-logs.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify credentials and public guild reports
+        env:
+          WCL_CLIENT_ID: ${{ secrets.WCL_CLIENT_ID }}
+          WCL_CLIENT_SECRET: ${{ secrets.WCL_CLIENT_SECRET }}
+        run: |
+          python3 - <<'PY'
+          import os, json, base64, urllib.request, urllib.error, sys
+          client_id = os.environ.get("WCL_CLIENT_ID", "")
+          client_secret = os.environ.get("WCL_CLIENT_SECRET", "")
+          if not client_id or not client_secret:
+              sys.exit("Missing WCL_CLIENT_ID or WCL_CLIENT_SECRET repository secret.")
+          auth = base64.b64encode((client_id + ":" + client_secret).encode()).decode()
+          request = urllib.request.Request(
+              "https://www.warcraftlogs.com/oauth/token",
+              data=b"grant_type=client_credentials",
+              headers={"Authorization": "Basic " + auth, "Content-Type": "application/x-www-form-urlencoded", "Accept": "application/json"})
+          try:
+              with urllib.request.urlopen(request, timeout=30) as response:
+                  token = json.load(response)["access_token"]
+          except urllib.error.HTTPError as error:
+              sys.exit("Warcraft Logs authentication failed: HTTP " + str(error.code) + ". Check the two repository secret values.")
+          print("OAuth authentication succeeded.")
+          def query(document):
+              request = urllib.request.Request(
+                  "https://www.warcraftlogs.com/api/v2/client",
+                  data=json.dumps({"query": document}).encode(),
+                  headers={"Authorization": "Bearer " + token, "Content-Type": "application/json", "Accept": "application/json"})
+              try:
+                  with urllib.request.urlopen(request, timeout=45) as response:
+                      result = json.load(response)
+              except urllib.error.HTTPError as error:
+                  sys.exit("Warcraft Logs query failed: HTTP " + str(error.code))
+              if result.get("errors"):
+                  sys.exit("GraphQL errors: " + json.dumps(result["errors"]))
+              return result["data"]
+          result = query('{ guildData { guild(id:835152) { id name } } reportData { reports(guildID:835152,limit:20,page:1) { data { code title startTime zone { id name } fights { encounterID name kill } } has_more_pages } } }')
+          print("PUBLIC_GUILD_REPORTS=" + json.dumps(result))
+          zones = query('{ worldData { zones { id name encounters { id name } } } }')
+          selected = [z for z in zones["worldData"]["zones"] if any(n in z["name"].lower() for n in ("hyjal", "barrow", "onyxia"))]
+          print("RAID_DEFINITIONS=" + json.dumps(selected))
+          PY
