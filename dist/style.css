@@ -71,3 +71,6 @@
 .thanks-card h1{font:600 clamp(35px,5vw,56px)/1.08 'Barlow Condensed',sans-serif;letter-spacing:0;margin:0 0 24px}
 .thanks-message{font-size:16px;line-height:1.9;color:#c0c6b8}.thanks-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:30px 0 20px}.thanks-actions a{gap:12px}.thanks-note{font-size:12px;color:#99a28f;margin:0}
 @media(max-width:600px){.thanks-main{padding:24px 12px}.thanks-card{padding:30px 18px}.thanks-message{font-size:14px}.thanks-card h1{font-size:38px}}
+
+/* Raid-specific guild log links */
+.raid-log-link{display:inline-block;padding:6px 0;color:inherit;text-underline-offset:5px;text-decoration-thickness:1px}.raid-log-link span{font:400 16px/1 'DM Sans',sans-serif;color:var(--gold);white-space:nowrap}.raid-log-link:hover{color:var(--gold);text-decoration:underline}.raid-log-link:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
