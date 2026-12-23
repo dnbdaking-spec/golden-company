@@ -44,4 +44,26 @@
 <button class="button gold application-submit" type="submit" aria-describedby="application-status">Submit application <span aria-hidden="true">→</span></button>
 <p id="application-status" class="application-status">Your application is processed by Web3Forms and emailed to Golden Company. Please do not include sensitive personal information.</p>
 </form></div></dialog>
-<script src="app.js?v=web3forms1"></script></body></html>
+<script src="app.js?v=web3forms1"></script>
+<script>
+(() => {
+  const formDialog = document.getElementById('apply-dialog');
+  const syncApplication = () => {
+    if (location.hash === '#apply') {
+      if (!formDialog.open) {
+        formDialog.showModal();
+        document.body.classList.add('dialog-open');
+      }
+    } else if (formDialog.open) {
+      formDialog.close();
+    }
+  };
+  formDialog.addEventListener('close', () => {
+    if (location.hash === '#apply') {
+      history.replaceState(history.state, '', location.pathname + location.search);
+    }
+  });
+  window.addEventListener('hashchange', syncApplication);
+  syncApplication();
+})();
+</script></body></html>
